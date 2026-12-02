@@ -581,6 +581,13 @@ Planned improvements include:
 - Multi-channel outreach
 
 ---
+## 🎥 Demo Video
+
+Watch the AI Lead Research & Outreach Agent in action:
+
+[▶️ Watch the Demo Video](./AI%20Lead%20Agent.mp4)
+
+The demo shows the complete workflow, including lead research, website scraping, AI business analysis, personalized outreach generation, automated email sending, and Google Sheets updates.
 
 ## 👨‍💻 Author
 
