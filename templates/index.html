@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Lead Agent · Command Center</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+  <div class="bg-scan"></div>
+
+  <div class="app">
+    <!-- ───────────── top bar ───────────── -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+            <path d="M16 2l11.3 6.5v13L16 28 4.7 21.5v-13z"/>
+            <circle cx="16" cy="15" r="3.6"/>
+            <path d="M16 11.4V6.5M16 18.6v4.9M12.9 13.2L8.6 10.8M19.1 16.8l4.3 2.4"/>
+          </svg>
+        </div>
+        <div>
+          <h1>AI LEAD AGENT</h1>
+          <span>Autonomous outreach · Command Center</span>
+        </div>
+      </div>
+
+      <div class="top-badges">
+        <span class="badge badge-demo hidden" id="badgeDemo">DEMO MODE</span>
+        <span class="badge badge-dry hidden" id="badgeDry">DRY RUN · NO EMAILS SENT</span>
+      </div>
+
+      <div class="top-right">
+        <div class="sys-status" id="sysStatus">
+          <span class="dot"></span><span id="sysStatusText">CONNECTING</span>
+        </div>
+        <div class="clock" id="clock">--:--:--</div>
+        <button id="btnStart" class="btn btn-start" disabled>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>Start Agent
+        </button>
+        <button id="btnStop" class="btn btn-stop" disabled>
+          <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Stop Agent
+        </button>
+      </div>
+    </header>
+
+    <div id="banner" class="banner hidden"></div>
+
+    <main class="grid">
+      <!-- ───────────── agent core ───────────── -->
+      <section class="card core-card" id="coreCard">
+        <div class="card-title"><i></i>AGENT CORE</div>
+        <div class="core-body">
+          <div class="orb" id="orb">
+            <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+            <span class="orb-core">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+                <path d="M16 3l10.4 6v12L16 27 5.6 21V9z"/><circle cx="16" cy="15" r="3"/>
+              </svg>
+            </span>
+          </div>
+          <div class="core-text">
+            <div class="core-state" id="coreState">STANDBY</div>
+            <div class="core-sub" id="coreSub">Awaiting orders</div>
+          </div>
+        </div>
+        <div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="activity-label">CURRENT ACTIVITY</div>
+        <div class="activity"><span id="activityText">Standing by</span><span class="caret"></span></div>
+        <div class="step-line" id="stepLine">Step — / 7</div>
+      </section>
+
+      <!-- ───────────── daily limit ───────────── -->
+      <section class="card limit-card">
+        <div class="card-title"><i></i>DAILY LIMIT</div>
+        <div class="ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 140 140">
+            <defs>
+              <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="70" cy="70" r="58"/>
+            <circle class="ring-fg" id="ringFg" cx="70" cy="70" r="58" transform="rotate(-90 70 70)"/>
+          </svg>
+          <div class="ring-center"><b id="limitNum">0</b><span id="limitDen">/ 5</span><em>CLIENTS TODAY</em></div>
+        </div>
+        <div class="pips" id="pips"></div>
+        <div class="mini-stats">
+          <div><b id="statQueue">–</b><span>In queue</span></div>
+          <div><b id="statFailed">0</b><span>Failed</span></div>
+          <div><b id="statUptime">00:00</b><span>Uptime</span></div>
+        </div>
+      </section>
+
+      <!-- ───────────── current target ───────────── -->
+      <section class="card target-card">
+        <div class="card-title"><i></i>CURRENT TARGET</div>
+        <div id="targetEmpty" class="target-empty">
+          <div class="radar"><span></span><span></span><span></span></div>
+          <p>No active target</p>
+          <small>Press <b>Start Agent</b> to begin processing leads from the Google Sheet.</small>
+        </div>
+        <div id="targetBody" class="target-body hidden">
+          <div class="target-name" id="tName">—</div>
+          <div class="chips">
+            <span class="chip" id="tMode">—</span>
+            <span class="chip chip-dim" id="tRow">Row —</span>
+            <span class="chip chip-dim" id="tElapsed">00:00</span>
+          </div>
+          <dl class="kv">
+            <div><dt>Website</dt><dd id="tSite">—</dd></div>
+            <div><dt>Recipient</dt><dd id="tEmail">—</dd></div>
+            <div><dt>Data source</dt><dd id="tSource">pending…</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ───────────── pipeline ───────────── -->
+      <section class="card pipeline-card">
+        <div class="card-title"><i></i>MISSION WORKFLOW</div>
+        <div class="pipeline" id="pipeline"></div>
+      </section>
+
+      <!-- ───────────── live feed ───────────── -->
+      <section class="card feed-card">
+        <div class="card-title"><i></i>LIVE ACTIVITY FEED<span class="feed-count" id="feedCount">0 events</span></div>
+        <div class="terminal" id="terminal">
+          <div class="t-empty">// waiting for the agent to start…</div>
+        </div>
+      </section>
+
+      <!-- ───────────── completed ───────────── -->
+      <section class="card missions-card">
+        <div class="card-title"><i></i>COMPLETED CLIENTS<span class="feed-count" id="missionCount">0</span></div>
+        <div class="missions" id="missions">
+          <div class="t-empty">// nothing processed yet</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">Researching · Writing · Sending — one lead at a time. Max <span id="footLimit">5</span> clients per day.</footer>
+  </div>
+
+  <!-- email / details modal -->
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div class="modal-head" id="mHead"></div>
+      <div class="modal-meta" id="mMeta"></div>
+      <div class="modal-subject" id="mSubject"></div>
+      <pre class="modal-body" id="mBody"></pre>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

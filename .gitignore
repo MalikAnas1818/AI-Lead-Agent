@@ -1,0 +1,129 @@
+.env
+credentials/*.json
+__pycache__/
+*.pyc
+.venv/
+venv/
+# ==============================
+# SECRETS - NEVER COMMIT
+# ==============================
+.env
+.env.*
+!.env.example
+
+credentials/
+*.pem
+*.key
+*.crt
+
+# ==============================
+# PYTHON
+# ==============================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# ==============================
+# PYTHON PACKAGING
+# ==============================
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ==============================
+# TESTING / CACHE
+# ==============================
+.pytest_cache/
+.coverage
+htmlcov/
+.coverage.*
+coverage.xml
+
+# ==============================
+# LOGS
+# ==============================
+*.log
+logs/
+
+# ==============================
+# TEMPORARY FILES
+# ==============================
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+~*
+
+# ==============================
+# IDE
+# ==============================
+.vscode/
+.idea/
+*.code-workspace
+
+# ==============================
+# OS
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================
+# JUPYTER / COLAB
+# ==============================
+.ipynb_checkpoints/
+
+# ==============================
+# PRIVATE LEAD DATA
+# ==============================
+data/*.csv
+data/*.xlsx
+data/*.xls
+
+# Keep data folder
+!data/.gitkeep
+
+# ==============================
+# GENERATED OUTPUT
+# ==============================
+output/
+outputs/
+exports/
+generated/
+
+# ==============================
+# SCRAPER CACHE
+# ==============================
+.cache/
+cache/
+scraper_cache/
+
+# ==============================
+# DATABASE
+# ==============================
+*.db
+*.sqlite
+*.sqlite3
+
+# ==============================
+# FLASK
+# ==============================
+instance/
+.webassets-cache/
+
+# ==============================
+# NODE
+# ==============================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*

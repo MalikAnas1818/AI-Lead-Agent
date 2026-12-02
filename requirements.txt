@@ -1,0 +1,18 @@
+# Python 3.10 - 3.13 recommended (crewai requirement)
+
+# --- dashboard ---
+flask>=3.0
+python-dotenv>=1.0
+
+# --- website scraper (from your notebook) ---
+requests>=2.31
+beautifulsoup4>=4.12
+
+# --- Google Sheets ---
+gspread>=6.0
+google-auth>=2.20
+
+# --- AI agents (same stack as your notebook: CrewAI + LiteLLM -> Groq) ---
+crewai
+litellm
+fastuuid
