@@ -212,19 +212,10 @@ class AgentRunner:
         if self._stop.is_set():
             raise StopRequested()
 
-    def _retry(self, fn, what, tries=3, delays=(15, 45)):
-        for attempt in range(tries):
-            self._check_stop()
-            try:
-                return fn()
-            except Exception as e:  # noqa: BLE001 - retry on any LLM/network error
-                if attempt == tries - 1:
-                    raise
-                wait = delays[min(attempt, len(delays) - 1)]
-                self._log("warn", f"{what} failed ({type(e).__name__}: {str(e)[:140]}). Retrying in {wait}s...")
-                if self._stop.wait(wait):
-                    raise StopRequested()
-
+    def _retry(self, fn, what, tries=1, delays=()):
+        self._check_stop()
+        return fn()
+    
     # ------------------------------------------------------------ main loop
     def _run(self):
         try:
