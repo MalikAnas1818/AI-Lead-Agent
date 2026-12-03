@@ -42,7 +42,6 @@ def fill_placeholders(text):
             text,
             flags=re.I
         )
-
     if config.SENDER_PHONE:
         text = re.sub(
             r"\[\s*(?:your\s+phone|phone|phone\s+number|mobile)\s*\]",
@@ -50,6 +49,20 @@ def fill_placeholders(text):
             text,
             flags=re.I
         )
+# Remove common optional contact placeholders left by the AI.
+    text = re.sub(
+        r"\[\s*contact\s+email\s*\]",
+        "",
+        text,
+        flags=re.I
+    )
+
+    text = re.sub(
+        r"\[\s*phone\s*(?:\(\s*optional\s*\))?\s*\]",
+        "",
+        text,
+        flags=re.I
+    )
 
     return text
 
